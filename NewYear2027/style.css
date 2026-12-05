@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at bottom, #0f172a 0%, #020617 100%);
+    color: #ffffff;
+    overflow: hidden;
+    text-align: center;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* --- Big Hanging Jingle Bells --- */
+.bells-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5vw;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.bell-cord {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: bigBellSway 2.4s ease-in-out infinite alternate;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.bell-cord.right {
+    animation-delay: -1.2s;
+}
+
+.bell-cord::before {
+    content: "";
+    width: 5px;
+    height: 45px;
+    background: linear-gradient(to bottom, #dc2626, #fbbf24);
+}
+
+.jingle-bell {
+    width: 115px;
+    height: 125px;
+    filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.8));
+    transition: transform 0.2s;
+}
+
+.bell-cord:hover .jingle-bell {
+    transform: scale(1.1);
+}
+
+.bell-cord.dancing {
+    animation: danceBell 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes bigBellSway {
+    0% { transform: rotate(-14deg); }
+    100% { transform: rotate(14deg); }
+}
+
+@keyframes danceBell {
+    0% { transform: rotate(-22deg) scale(1.04); }
+    100% { transform: rotate(22deg) scale(1.04); }
+}
+
+/* --- Christmas Trees --- */
+.trees-wrapper {
+    position: fixed;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2vw;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.xmas-tree {
+    width: 185px;
+    height: 245px;
+    filter: drop-shadow(0 0 18px rgba(34, 197, 94, 0.35));
+}
+
+.ornament {
+    animation: twinkle 1.4s infinite alternate;
+}
+.ornament.o2 { animation-delay: 0.45s; }
+.ornament.o3 { animation-delay: 0.9s; }
+
+@keyframes twinkle {
+    0% { opacity: 0.35; }
+    100% { opacity: 1; filter: drop-shadow(0 0 6px #ffffff); }
+}
+
+/* --- Full-Screen Main Content --- */
+.container {
+    position: relative;
+    z-index: 4;
+    width: 100vw;
+    height: 100vh;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(2, 6, 23, 0.12); /* Lighter tint so Santa & snowflakes shine clearly */
+}
+
+.subtitle {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1rem;
+    color: #fbbf24;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative', cursive;
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+    background: linear-gradient(90deg, #fde047, #f97316, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(251, 191, 36, 0.25));
+    margin-bottom: 1.8rem;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 1.4rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.time-box {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    padding: 1.1rem 1.4rem;
+    border-radius: 16px;
+    min-width: 105px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.time-box span {
+    display: block;
+    font-size: 2.6rem;
+    font-weight: bold;
+    color: #fde047;
+}
+
+.time-box label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+}
+
+.card {
+    max-width: 680px;
+    background: rgba(2, 6, 23, 0.55);
+    backdrop-filter: blur(12px);
+    padding: 1.6rem 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 1.8rem;
+}
+
+#wishText {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #f1f5f9;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.sender {
+    font-family: 'Great Vibes', cursive;
+    margin-top: 0.8rem;
+    font-size: 2.3rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #fde047;
+    text-shadow: 0 0 12px rgba(251, 191, 36, 0.6);
+}
+
+.midnight-banner {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: clamp(1.7rem, 3.8vw, 2.8rem);
+    font-weight: 700;
+    color: #fde047;
+    text-shadow: 0 0 20px rgba(253, 224, 71, 0.8), 0 0 40px rgba(236, 72, 153, 0.8);
+    animation: pulseGlow 1.2s ease-in-out infinite alternate;
+    padding: 0.5rem 1rem;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.97); }
+    100% { transform: scale(1.04); }
+}
+
+.customize {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 660px;
+}
+
+button {
+    padding: 0.85rem 1.3rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f59e0b, #ec4899);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button.secondary {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 768px) {
+    .jingle-bell { width: 75px; height: 82px; }
+    .bell-cord::before { height: 25px; }
+    .xmas-tree { width: 110px; height: 145px; }
+    .time-box { min-width: 70px; padding: 0.75rem; }
+    .time-box span { font-size: 1.75rem; }
+    #wishText { font-size: 1.05rem; }
+    .sender { font-size: 1.8rem; }
+}
+
+
+
+
