@@ -40,6 +40,9 @@ function triggerMidnightCelebration() {
 
     // 2. Stop the chime song & start reading the New Year wishes aloud
     clearTimeout(songTimeout);
+    festiveAudio.pause();
+    festiveAudio.currentTime = 0;
+
     isPlayingSong = false;
     const btn = document.getElementById('musicBtn');
     if (btn) btn.textContent = "Replay Voice Wishes 🗣️";
@@ -657,44 +660,15 @@ if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
-function playMelodyLoop() {
-    if (!isPlayingSong || midnightTriggered) return;
-    initAudioContext();
-
-    let time = audioCtx.currentTime + 0.05;
-    let totalDuration = 0;
-
-    preMidnightTune.forEach(([freq, dur]) => {
-        [1, 2].forEach((harmonic, idx) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = idx === 0 ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(freq * harmonic, time);
-
-            const peak = idx === 0 ? 0.20 : 0.07;
-            gain.gain.setValueAtTime(0.001, time);
-            gain.gain.exponentialRampToValueAtTime(peak, time + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0001, time + dur * 1.15);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(time);
-            osc.stop(time + dur * 1.2);
-        });
-
-        time += dur;
-        totalDuration += dur;
-    });
-
-    songTimeout = setTimeout(playMelodyLoop, (totalDuration + 0.45) * 1000);
-}
+// Load your uploaded audio file
+const festiveAudio = new Audio('tune.mp3');
+festiveAudio.loop = true; // Repeats the tune automatically until midnight or paused
 
 function toggleNewYearSong() {
     const btn = document.getElementById('musicBtn');
     const cords = document.querySelectorAll('.bell-cord');
 
+    // If midnight already hit, replay the spoken wishes
     if (midnightTriggered) {
         cords.forEach(c => c.classList.add('dancing'));
         speakNewYearWishes();
@@ -705,12 +679,11 @@ function toggleNewYearSong() {
         isPlayingSong = true;
         btn.textContent = "Pause Song ⏸️";
         cords.forEach(c => c.classList.add('dancing'));
-        playMelodyLoop();
+        festiveAudio.play();
     } else {
         isPlayingSong = false;
         btn.textContent = "Play Festive Tune 🎶";
         cords.forEach(c => c.classList.remove('dancing'));
-        clearTimeout(songTimeout);
+        festiveAudio.pause();
     }
 }
-
